@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f5f0" id="theme-color-meta" />
+  <meta name="description" content="A clean, mobile-first repeaters interval timer for hangboard training with Get Ready, Hang, Rest, Rounds, and Break phases." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316a34a'/%3E%3Cpath d='M25 18v28l22-14z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>Repeaters — Hangboard Interval Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app" data-view="setup">
+    <!-- ==================== SETUP VIEW ==================== -->
+    <main id="setup-view" class="setup-view" aria-label="Timer setup">
+      <div class="setup-shell">
+        <header class="setup-header">
+          <div class="brand">
+            <h1 class="brand-title">Repeaters</h1>
+            <p class="brand-subtitle">Hangboard interval timer</p>
+          </div>
+          <button
+            type="button"
+            id="setup-sound-toggle"
+            class="icon-btn icon-btn--light"
+            aria-label="Toggle sound cues"
+            aria-pressed="true"
+            title="Toggle sound cues"
+          >
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </header>
+
+        <form id="timer-form" class="timer-form" novalidate>
+          <div class="inputs-list">
+            <!-- 1. Get Ready -->
+            <div class="field-card" data-field="getReady">
+              <div class="field-meta">
+                <span class="phase-dot phase-dot--yellow" aria-hidden="true"></span>
+                <div class="field-label-group">
+                  <label for="input-get-ready" class="field-label">Get Ready</label>
+                  <span class="field-hint">Prep countdown</span>
+                </div>
+              </div>
+              <div class="field-control">
+                <input
+                  id="input-get-ready"
+                  name="getReady"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  value="10"
+                  required
+                  autocomplete="off"
+                  class="field-input"
+                  aria-describedby="unit-get-ready"
+                />
+                <span id="unit-get-ready" class="field-unit">sec</span>
+              </div>
+            </div>
+
+            <!-- 2. Hang -->
+            <div class="field-card" data-field="hang">
+              <div class="field-meta">
+                <span class="phase-dot phase-dot--red" aria-hidden="true"></span>
+                <div class="field-label-group">
+                  <label for="input-hang" class="field-label">Hang</label>
+                  <span class="field-hint">Active hang time</span>
+                </div>
+              </div>
+              <div class="field-control">
+                <input
+                  id="input-hang"
+                  name="hang"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  value="7"
+                  required
+                  autocomplete="off"
+                  class="field-input"
+                  aria-describedby="unit-hang"
+                />
+                <span id="unit-hang" class="field-unit">sec</span>
+              </div>
+            </div>
+
+            <!-- 3. Rest -->
+            <div class="field-card" data-field="rest">
+              <div class="field-meta">
+                <span class="phase-dot phase-dot--green" aria-hidden="true"></span>
+                <div class="field-label-group">
+                  <label for="input-rest" class="field-label">Rest</label>
+                  <span class="field-hint">Rest between hangs</span>
+                </div>
+              </div>
+              <div class="field-control">
+                <input
+                  id="input-rest"
+                  name="rest"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  value="3"
+                  required
+                  autocomplete="off"
+                  class="field-input"
+                  aria-describedby="unit-rest"
+                />
+                <span id="unit-rest" class="field-unit">sec</span>
+              </div>
+            </div>
+
+            <!-- 4. Rounds -->
+            <div class="field-card" data-field="rounds">
+              <div class="field-meta">
+                <span class="phase-dot phase-dot--slate" aria-hidden="true"></span>
+                <div class="field-label-group">
+                  <label for="input-rounds" class="field-label">Rounds</label>
+                  <span class="field-hint">Number of hang cycles</span>
+                </div>
+              </div>
+              <div class="field-control">
+                <input
+                  id="input-rounds"
+                  name="rounds"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  step="1"
+                  value="6"
+                  required
+                  autocomplete="off"
+                  class="field-input"
+                  aria-describedby="unit-rounds"
+                />
+                <span id="unit-rounds" class="field-unit">reps</span>
+              </div>
+            </div>
+
+            <!-- 5. Break -->
+            <div class="field-card" data-field="break">
+              <div class="field-meta">
+                <span class="phase-dot phase-dot--blue" aria-hidden="true"></span>
+                <div class="field-label-group">
+                  <label for="input-break" class="field-label">Break</label>
+                  <span class="field-hint">Long rest after all rounds</span>
+                </div>
+              </div>
+              <div class="field-control">
+                <input
+                  id="input-break"
+                  name="break"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  value="180"
+                  required
+                  autocomplete="off"
+                  class="field-input"
+                  aria-describedby="unit-break"
+                />
+                <span id="unit-break" class="field-unit">sec</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <div class="setup-footer">
+            <div id="session-summary" class="session-summary" aria-live="polite"></div>
+            <button type="submit" id="btn-go" class="btn-go">
+              <span class="btn-go-label">GO</span>
+              <svg class="btn-go-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- ==================== ACTIVE TIMER VIEW (2/3 + 1/3) ==================== -->
+    <section
+      id="timer-view"
+      class="timer-view"
+      data-phase="get_ready"
+      aria-label="Active workout timer"
+      hidden
+    >
+      <!-- Top two-thirds: current phase countdown -->
+      <div id="panel-current" class="panel-current">
+        <div class="timer-topbar">
+          <div id="round-badge" class="round-badge">PREPARE</div>
+          <div class="timer-controls">
+            <button
+              type="button"
+              id="timer-sound-toggle"
+              class="icon-btn icon-btn--overlay"
+              aria-label="Toggle sound cues"
+              aria-pressed="true"
+              title="Toggle sound"
+            >
+              <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="btn-pause"
+              class="icon-btn icon-btn--overlay"
+              aria-label="Pause timer"
+              title="Pause / Resume"
+            >
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="btn-stop"
+              class="icon-btn icon-btn--overlay"
+              aria-label="Stop and return to setup"
+              title="Stop timer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="current-body">
+          <p id="current-phase-label" class="phase-title">GET READY</p>
+          <div id="current-countdown" class="countdown-value" aria-live="off">10</div>
+          <p id="current-subtext" class="countdown-subtext">seconds</p>
+        </div>
+
+        <div class="phase-progress-track" aria-hidden="true">
+          <div id="phase-progress-bar" class="phase-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Bottom one-third: what is coming next -->
+      <div id="panel-next" class="panel-next" data-next-tone="red">
+        <div class="next-body">
+          <p class="next-eyebrow">COMING NEXT</p>
+          <p id="next-phase-label" class="next-title">HANG</p>
+          <p id="next-phase-detail" class="next-detail">7s · Round 1 of 6</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BREAK / DESERT ISLAND VIEW (100% PALE BLUE) ==================== -->
+    <section
+      id="break-view"
+      class="break-view"
+      data-complete="false"
+      aria-label="Break rest screen"
+      hidden
+    >
+      <div class="timer-topbar break-topbar">
+        <div id="break-badge" class="round-badge round-badge--blue">ROUNDS COMPLETE</div>
+        <div class="timer-controls">
+          <button
+            type="button"
+            id="break-sound-toggle"
+            class="icon-btn icon-btn--blue"
+            aria-label="Toggle sound cues"
+            aria-pressed="true"
+            title="Toggle sound"
+          >
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="btn-break-pause"
+            class="icon-btn icon-btn--blue"
+            aria-label="Pause break timer"
+            title="Pause / Resume"
+          >
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="btn-break-stop"
+            class="icon-btn icon-btn--blue"
+            aria-label="Return to setup"
+            title="Back to setup"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="break-content">
+        <div class="island-stage">
+          <img
+            src="assets/desert-island.jpg"
+            alt="A peaceful sunlit tropical desert island with a palm tree and gentle turquoise water"
+            class="island-image"
+            width="1152"
+            height="864"
+          />
+        </div>
+
+        <div class="break-timer-block">
+          <p id="break-phase-label" class="break-title">TAKE A BREAK</p>
+          <div id="break-countdown" class="break-countdown" aria-live="off">180</div>
+          <p id="break-subtext" class="break-subtext">3:00 remaining</p>
+        </div>
+
+        <div class="break-progress-track" aria-hidden="true">
+          <div id="break-progress-bar" class="break-progress-bar"></div>
+        </div>
+
+        <div id="break-actions" class="break-actions">
+          <button type="button" id="btn-go-again" class="btn-again">
+            Go Again
+          </button>
+          <button type="button" id="btn-edit" class="btn-secondary">
+            Edit Timer
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
